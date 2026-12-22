@@ -1,0 +1,12 @@
+Voice recognition models used by Tasko (downloaded or bundled; not modified)
+
+1) SenseVoice small (int8), converted by the sherpa-onnx project
+   Source: https://github.com/FunAudioLLM/SenseVoice
+   License: FunASR Model Open Source License (https://github.com/modelscope/FunASR - see the license section of the README).
+   Attribution: SenseVoice, Alibaba Tongyi Lab (FunAudioLLM). Downloaded on first use from Hugging Face; Tasko does not redistribute it.
+
+2) Silero VAD (silero_vad.onnx, bundled in assets/)
+   Source: https://github.com/snakers4/silero-vad
+   License: MIT License, Copyright (c) 2020-present Silero Team.
+
+3) sherpa-onnx (runtime), Apache-2.0: https://github.com/k2-fsa/sherpa-onnx
