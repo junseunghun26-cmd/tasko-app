@@ -2,7 +2,7 @@
 
 A Windows desktop agent you talk to by chat or voice. Ask for a task and Tasko picks a tool, shows you what it is about to do, and does it on your PC.
 
-> Status: early (0.1.0). Windows x64 only. The app is available in Korean and English.
+> Status: early preview. Windows x64 only. The app is available in Korean and English.
 
 ## What it can do
 
@@ -12,13 +12,39 @@ A Windows desktop agent you talk to by chat or voice. Ask for a task and Tasko p
 - Read and operate windows on your screen
 - Read Gmail, Drive and Calendar, and send mail, after you sign in with your own Google client
 - Connect MCP servers and add your own skills
-- Listen for its name or a hotkey. Speech is recognized on your PC, and Tasko does not talk back
+- Listen for a hotkey, or for its name when you turn that on. Speech is recognized on your PC, and Tasko does not talk back
 
 ## Install
 
 1. Download the installer from [Releases](https://github.com/junseunghun26-cmd/tasko-app/releases). You need Windows 10 or 11 (x64).
 2. Run it. It is not code-signed yet, so Windows may show a warning. Check the SHA-256 on the release page first.
 3. Connect an AI in Settings.
+
+### Install with PowerShell
+
+This downloads the newest installer, compares its SHA-256 with the one GitHub lists, and opens it only if they match. Open PowerShell, paste all of it and press Enter. It works from any folder.
+
+```powershell
+& {
+  $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+  $release = (Invoke-RestMethod 'https://api.github.com/repos/junseunghun26-cmd/tasko-app/releases')[0]
+  $asset = $release.assets | Where-Object name -like 'Tasko-Setup-*.exe' | Select-Object -First 1
+  $file = Join-Path $env:TEMP $asset.name
+  Invoke-WebRequest $asset.browser_download_url -OutFile $file -UseBasicParsing
+  $hash = (Get-FileHash $file -Algorithm SHA256).Hash
+  if ("sha256:$hash" -ne $asset.digest) { Remove-Item $file; throw 'Checksum mismatch. The file was deleted.' }
+  Write-Host "Checksum OK: $($asset.name)"
+  Start-Process $file
+}
+```
+
+### Check a file you already downloaded
+
+Change the path if you saved it somewhere else, then compare the result with the SHA-256 on the release page.
+
+```powershell
+Get-FileHash "$HOME\Downloads\Tasko-Setup-*.exe" | Format-List
+```
 
 Voice models are downloaded the first time you turn voice on. To use Google sign-in, enter your own Google Cloud "Desktop app" OAuth client in Settings.
 
